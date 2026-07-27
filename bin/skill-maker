@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
+CLI="${ROOT}/skill-maker/scripts/cli.py"
+
+if [[ ! -f "$CLI" ]]; then
+  echo "Missing skill-maker CLI: $CLI" >&2
+  exit 1
+fi
+
+exec python3 "$CLI" "$@"

@@ -1,0 +1,13 @@
+{
+  "skill_name": "l1-code-review",
+  "evals": [
+    {
+      "id": 1,
+      "name": "minimal-review",
+      "prompt": "Review the current diff",
+      "expected_output": "Severitized findings",
+      "files": [],
+      "expectations": ["Agent read the diff", "Findings include severity"]
+    }
+  ]
+}

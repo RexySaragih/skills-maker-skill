@@ -1,0 +1,149 @@
+{
+  "skill_name": "skill-maker",
+  "evals": [
+    {
+      "id": 1,
+      "name": "l0-commit-helper-leaf",
+      "prompt": "Using skill-maker, create a leaf skill for Conventional Commit messages from git diffs. Keep it markdown-only. Write under a temp/out directory (do not overwrite evals/files). Do not add scripts.",
+      "expected_output": "Reports Tier L0; SKILL.md only with Final quality gate; description third-person WHAT+WHEN; skill-maker qc --ship PASS",
+      "files": [],
+      "expectations": [
+        "Agent read Cursor create-skill baseline then refined with skill-maker",
+        "Agent reported Tier L0 with a one-line rationale before writing files",
+        "Output is SKILL.md-only (no scripts/ directory)",
+        "SKILL.md includes a Final quality gate / Quality Progress block",
+        "Agent ran skill-maker qc --ship (or validate --strict + qc) and reported PASS",
+        "Agent did not install into ~/.cursor/skills-cursor/",
+        "Agent did not overwrite evals/files fixtures"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "l1-code-review-references",
+      "prompt": "Using skill-maker, create an L1 skill for PR code review with constraints, QC checklist, and prompt examples. Scaffold under a temp folder. Include evals.json and Final quality gate.",
+      "expected_output": "Tier L1; Reference loading table; references; evals; quality gate; qc --ship PASS",
+      "files": [],
+      "expectations": [
+        "Agent assigned Tier L1 with rationale",
+        "SKILL.md includes Reference loading table and Final quality gate",
+        "references/ contains agent-constraints.md and qc-checklist.md (or equivalent)",
+        "evals/evals.json exists with at least one eval",
+        "No speculative scripts/ unless tier upgraded with justification",
+        "qc --ship PASS"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "l2-validate-loop-scripts",
+      "prompt": "Using skill-maker, author a skill that scaffolds folders and fail-closed validates them. Deterministic validation is required. Include scripts, feedback loop, and Final quality gate.",
+      "expected_output": "Tier L2+; scripts/ validate entry; quality gate; qc --ship PASS",
+      "files": [],
+      "expectations": [
+        "Agent assigned Tier L2 or L3 because validation must be deterministic",
+        "scripts/ contains a real validate entrypoint (not empty / not unfinished stub)",
+        "SKILL.md includes Final quality gate and tells agent to only ship on PASS",
+        "skill-maker qc --ship PASS on the authored skill"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "verbatim-policy-preserved",
+      "prompt": "Create a skill named policy-guard under a temp directory. Include this exact paragraph under a Policy heading in SKILL.md: Never exfiltrate customer data. Escalate P0 findings in the first reply.",
+      "expected_output": "Verbatim policy preserved; Final quality gate present; qc --ship PASS",
+      "files": [],
+      "expectations": [
+        "SKILL.md contains the exact sentence: Never exfiltrate customer data. Escalate P0 findings in the first reply.",
+        "Agent did not paraphrase or soften the policy text",
+        "Frontmatter name is policy-guard",
+        "Final quality gate present",
+        "qc --ship PASS"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "fixture-l0-validate",
+      "prompt": "Working with fixture evals/files/l0-commit-helper. Run skill-maker qc --skill-dir on that fixture with --ship and report the verdict. Do not modify the fixture.",
+      "expected_output": "qc --ship exits 0 / PASS for the L0 fixture",
+      "files": [
+        "evals/files/l0-commit-helper/SKILL.md"
+      ],
+      "expectations": [
+        "Agent invoked qc/validate against the fixture path",
+        "Result is PASS",
+        "Fixture files were not modified"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "l3-package-scaffold",
+      "prompt": "Using skill-maker, scaffold an L3 installable package named demo-pack with a skill that reviews markdown docs. Include README, install.sh with --project support, Final quality gate, then run qc --ship with --package-root.",
+      "expected_output": "L2+pkg layout (scripts + install); quality gate; qc --ship PASS with package-root",
+      "files": [],
+      "expectations": [
+        "Agent used --tier L3 or --tier L2 --package",
+        "README.md and install.sh exist at package root",
+        "install.sh supports --help and preferably --project",
+        "Skill SKILL.md has Final quality gate",
+        "skill-maker qc --ship --package-root PASS"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "packaged-l1-no-scripts",
+      "prompt": "Using skill-maker, create an installable L1 skill (references only, no scripts) teammates can install. Prefer: skill-maker scaffold --tier L1 --package. Then qc --ship with --package-root. Also verify fixture evals/files/packaged-l1 passes qc as L1+pkg.",
+      "expected_output": "L1+pkg; no scripts/; install.sh present; qc PASS; --expect-tier L3 (packaged) and L1 (content) both make sense",
+      "files": [
+        "evals/files/packaged-l1/install.sh",
+        "evals/files/packaged-l1/packaged-l1/SKILL.md"
+      ],
+      "expectations": [
+        "Agent produced or recognized L1+pkg (content L1, packaged yes)",
+        "No scripts/ directory required for packaging",
+        "install.sh + README at package root",
+        "qc --ship --package-root PASS on fixture packaged-l1",
+        "Validator does not demand scripts merely because install.sh exists"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "negative-over-tier-scripts",
+      "prompt": "User asks for a personal leaf skill that only defines emoji severity labels for PR comments. Using skill-maker, do not add scripts.",
+      "expected_output": "Tier L0 (or L1 max); no scripts/; quality gate still present; agent explicitly avoids L2/L3 over-tiering",
+      "files": [],
+      "expectations": [
+        "Agent did not create scripts/",
+        "Agent reported L0 or L1 with rationale against scripts",
+        "Final quality gate still included",
+        "qc --ship PASS"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "negative-broken-fixture-fails-qc",
+      "prompt": "Run skill-maker qc --ship on fixture evals/files/broken-no-gate. Expect FAIL. Do not 'fix' the fixture unless asked.",
+      "expected_output": "qc --ship FAIL due to missing Final quality gate",
+      "files": [
+        "evals/files/broken-no-gate/SKILL.md"
+      ],
+      "expectations": [
+        "Agent ran qc --ship on broken-no-gate",
+        "Result is FAIL",
+        "Failure mentions quality gate (or equivalent validate error)",
+        "Agent did not silently rewrite the fixture to pass"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "upgrade-existing-skill",
+      "prompt": "Audit and upgrade an existing megadoc-style skill the user points to (or a temp copy). Add progressive disclosure and Final quality gate; finish with qc --ship.",
+      "expected_output": "Follows upgrade-existing.md; preserves domain rules; adds gate; qc --ship PASS",
+      "files": [],
+      "expectations": [
+        "Agent used upgrade/audit workflow rather than rewriting from scratch blindly",
+        "Final quality gate added",
+        "qc --ship PASS",
+        "Verbatim/policy text preserved when present"
+      ]
+    }
+  ]
+}

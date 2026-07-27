@@ -1,0 +1,13 @@
+{
+  "skill_name": "l2-pdf-pipeline",
+  "evals": [
+    {
+      "id": 1,
+      "name": "validate-gate",
+      "prompt": "Process a PDF and validate output",
+      "expected_output": "validate.py PASS",
+      "files": [],
+      "expectations": ["Agent ran validate.py", "No ship on FAIL"]
+    }
+  ]
+}
